@@ -1534,7 +1534,7 @@ static gsr_video_encoder* create_video_encoder(gsr_egl *egl, const args_parser &
         gsr_video_encoder_vulkan_params params;
         params.egl = egl;
         params.color_depth = color_depth;
-        video_encoder = gsr_video_encoder_vulkan_create(&params);
+        video_encoder = nullptr;
         return video_encoder;
     }
 
@@ -1570,7 +1570,7 @@ static bool get_supported_video_codecs(gsr_egl *egl, gsr_video_codec video_codec
     }
 
     if(video_codec_is_vulkan(video_codec))
-        return gsr_get_supported_video_codecs_vulkan(video_codecs, egl->card_path, &egl->vulkan_device_index, cleanup);
+        return false;
 
     switch(egl->gpu_info.vendor) {
         case GSR_GPU_VENDOR_AMD:

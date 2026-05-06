@@ -19,11 +19,9 @@ src = [
     'src/encoder/video/video.c',
     'src/encoder/video/nvenc.c',
     'src/encoder/video/vaapi.c',
-    'src/encoder/video/vulkan.c',
     'src/encoder/video/software.c',
     'src/codec_query/nvenc.c',
     'src/codec_query/vaapi.c',
-    'src/codec_query/vulkan.c',
     'src/window/window.c',
     'src/window/x11.c',
     'src/window/wayland.c',
@@ -72,7 +70,6 @@ dep = [
     dependency('libdrm'),
     dependency('wayland-egl'),
     dependency('wayland-client'),
-    dependency('vulkan'),
 ]
 
 if build_machine.system() == 'linux'
